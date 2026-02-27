@@ -1,0 +1,8 @@
+streamlit
+numpy
+plotly
+requests
+python-dotenv
+sqlalchemy
+xgboost
+scikit-learn
