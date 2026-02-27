@@ -26,8 +26,8 @@ Uses real-time carbon intensity data from [ElectricityMaps API](https://www.elec
 
 ### 1. Clone
 ```bash
-git clone https://github.com/YOUR_USERNAME/CarbonShiftAI.git
-cd CarbonShiftAI
+git clone https://github.com/shreyashmutha3/Carbonshifting.git
+cd Carbonshifting
 ```
 
 ### 2. Install
