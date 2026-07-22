@@ -5,7 +5,7 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_postgres import PGVector
 from ..database.session import DATABASE_URL
 
-def ingest_document(file_path: str, doc_id: str) -> bool:
+def ingest_document(file_path: str, doc_id: str, doc_type: str = "general") -> bool:
     try:
         # 1. Load using Langchain PyPDF (Stubbed for Docling as Docling needs specific setup)
         # We would use Docling's specific integration, but falling back to PyPDFLoader for this mock.
@@ -19,6 +19,7 @@ def ingest_document(file_path: str, doc_id: str) -> bool:
         # Add metadata
         for chunk in chunks:
             chunk.metadata["doc_id"] = doc_id
+            chunk.metadata["doc_type"] = doc_type
             
         # 3. Embeddings (Mocking OpenAI Key if not present)
         # Ensure OPENAI_API_KEY is in environment

@@ -12,10 +12,12 @@ def init_db():
     admin = db.query(User).filter(User.username == "admin").first()
     if not admin:
         print("Creating admin user...")
-        org = Organization(name="Default EPC Org", description="Default organization")
-        db.add(org)
-        db.commit()
-        db.refresh(org)
+        org = db.query(Organization).filter(Organization.name == "Default EPC Org").first()
+        if not org:
+            org = Organization(name="Default EPC Org", description="Default organization")
+            db.add(org)
+            db.commit()
+            db.refresh(org)
         
         admin_user = User(
             username="admin",
@@ -25,10 +27,33 @@ def init_db():
             org_id=org.id
         )
         db.add(admin_user)
-        db.commit()
         print("Admin user created successfully (admin / admin123)")
     else:
         print("Admin user already exists.")
+        
+    # Check if shreyash mutha exists
+    shreyash = db.query(User).filter(User.username == "shreyash mutha").first()
+    if not shreyash:
+        print("Creating user 'shreyash mutha'...")
+        org = db.query(Organization).first()
+        if not org:
+            org = Organization(name="Default EPC Org", description="Default organization")
+            db.add(org)
+            db.commit()
+            db.refresh(org)
+            
+        shreyash_user = User(
+            username="shreyash mutha",
+            email="shreyash@constructai.com",
+            hashed_password=get_password_hash("password123"),
+            role=RoleEnum.ADMIN,
+            org_id=org.id
+        )
+        db.add(shreyash_user)
+        db.commit()
+        print("User 'shreyash mutha' created successfully (shreyash mutha / password123)")
+    else:
+        print("User 'shreyash mutha' already exists.")
         
     db.close()
 

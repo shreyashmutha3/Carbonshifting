@@ -61,6 +61,10 @@ class Document(Base):
     project_id = Column(Integer, ForeignKey("projects.id"), nullable=False)
     uploaded_by = Column(Integer, ForeignKey("users.id"), nullable=False)
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc))
+
+    project = relationship("Project", back_populates="documents")
+    uploader = relationship("User")
+
 class DecisionHistory(Base):
     __tablename__ = "decision_history"
     id = Column(Integer, primary_key=True, index=True)
@@ -290,6 +294,3 @@ class PortfolioMetrics(Base):
     total_budget = Column(Float)
     overall_health_score = Column(Float)
     timestamp = Column(DateTime, default=lambda: datetime.now(timezone.utc))
-
-    project = relationship("Project", back_populates="documents")
-    uploader = relationship("User")

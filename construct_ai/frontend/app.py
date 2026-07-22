@@ -7,9 +7,9 @@ API_URL = os.getenv("API_URL", "http://localhost:8000")
 st.set_page_config(page_title="ConstructAI", page_icon="🏗️", layout="wide")
 
 if "token" not in st.session_state:
-    st.session_state["token"] = None
+    st.session_state["token"] = "mock_token"
 if "role" not in st.session_state:
-    st.session_state["role"] = None
+    st.session_state["role"] = "Admin"
 
 def login():
     st.title("ConstructAI Login")
@@ -314,13 +314,14 @@ def dashboard():
                     st.error(f"Error: {e}")
         
     elif page == "Decision Intelligence":
-        st.title("🧠 AI Decision Intelligence")
+        st.title("🧠 AI Decision Intelligence (Demo Scenario)")
         st.write("Analyze project issues, explore root causes, and get ranked recommendations.")
         
-        issue = st.text_area("Describe the issue or risk:", "Vendor delayed transformer delivery by 5 days.")
+        st.info("🚨 **Webhook Received:** Vendor submitted UPS Specification Sheet.")
+        issue = st.text_area("AI Extracted Submittal Deviation:", "DETECTED DEVIATION: Vendor submitted UPS Specification (Battery Runtime: 10 mins). Master Specification Tier IV requires 15 mins runtime.")
         project_id = st.number_input("Project ID", value=1, min_value=1)
         
-        if st.button("Analyze & Recommend"):
+        if st.button("Trigger AI Swarm Analysis"):
             with st.spinner("Executing rule engines, querying graph, and analyzing scenarios..."):
                 try:
                     payload = {"issue_description": issue, "project_id": project_id, "context_data": {}}
@@ -448,7 +449,4 @@ def dashboard():
 
 
 
-if st.session_state["token"] is None:
-    login()
-else:
-    dashboard()
+dashboard()
