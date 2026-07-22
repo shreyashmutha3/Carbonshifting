@@ -39,6 +39,12 @@ class AlertManager:
         """
         db = SessionLocal()
         try:
+            direction = direction.lower().strip()
+            if direction not in {"above", "below"}:
+                return {"error": "direction must be 'above' or 'below'"}
+            if alert_type not in AlertManager.ALERT_TYPES:
+                return {"error": f"alert_type must be one of: {', '.join(AlertManager.ALERT_TYPES)}"}
+
             alert = AlertModel(
                 zone=zone,
                 threshold=threshold,
