@@ -130,7 +130,7 @@ The `construct_ai/` directory contains the infrastructure-heavy EPC platform (Po
 cd construct_ai
 docker-compose up --build -d
 ```
-*Access the AI Command Center at http://localhost:8501.*
+*Access the AI Command Center at http://localhost:8502.*
 
 ---
 
