@@ -12,8 +12,10 @@ pydantic-settings
 python-dotenv
 streamlit
 langchain
+langchain-community
 langchain-openai
 langchain-postgres
+langchain-text-splitters
 celery
 redis
 docling

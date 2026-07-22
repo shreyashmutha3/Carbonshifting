@@ -1,4 +1,7 @@
 streamlit
+fastapi
+uvicorn
+pydantic
 numpy
 plotly
 requests
