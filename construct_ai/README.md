@@ -47,7 +47,7 @@ Ensure Docker and Docker Compose are installed.
 ```bash
 docker-compose up --build -d
 ```
-Visit the AI Command Center at `http://localhost:8501`.
+Visit the AI Command Center at `http://localhost:8502`.
 
 ## 📚 Hackathon Deliverables
 All required deliverables are located in the `docs/` folder:
